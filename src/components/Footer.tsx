@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Typography } from "./ui/Typography";
 import { FooterSection } from "./FooterSection";
+import { officeHours } from "@/lib/constants";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -118,14 +119,20 @@ export function Footer() {
                 <Clock className="w-5 h-5 mt-0.5 flex-shrink-0" />
                 <div>
                   <Typography variant="footer-text" className="block" noMargin>
-                    City Hall Hours:
+                    City Office &amp; Shop Hours:
                   </Typography>
-                  <Typography variant="footer-text" className="block" noMargin>
-                    Monday - Friday
-                  </Typography>
-                  <Typography variant="footer-text" className="block" noMargin>
-                    9:00 AM - 4:00 PM
-                  </Typography>
+                  {officeHours.map(({ label, display }) => (
+                    <Typography
+                      key={label}
+                      variant="footer-text"
+                      className="block"
+                      noMargin
+                    >
+                      {label}
+                      <br />
+                      {display}
+                    </Typography>
+                  ))}
                 </div>
               </div>
             </div>

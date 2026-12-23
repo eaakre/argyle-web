@@ -2,7 +2,11 @@ import { getPageBySlug } from "@/lib/sanity";
 import { notFound } from "next/navigation";
 import { generateSEOMetadata } from "@/lib/seo";
 import { ContentSlotsRenderer } from "@/components/ContentSlotRenderer";
-import { domainUrl } from "@/lib/constants";
+import { domainUrl, officeHours } from "@/lib/constants";
+
+// Rebuild daily so past events drop off the homepage even when nothing is
+// published in Sanity. Publishing still refreshes the page right away.
+export const revalidate = 86400;
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -23,18 +27,14 @@ const organizationJsonLd = {
     postalCode: "56713",
     addressCountry: "US",
   },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-    ],
-    opens: "09:00",
-    closes: "16:00",
-  },
+  openingHoursSpecification: officeHours.map(
+    ({ dayOfWeek, opens, closes }) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek,
+      opens,
+      closes,
+    }),
+  ),
   sameAs: ["https://www.facebook.com/p/City-of-Argyle-100064809185972/"],
 };
 

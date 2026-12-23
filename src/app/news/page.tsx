@@ -1,4 +1,8 @@
-import { getAllNewsArticles, SanityNewsArticle } from "@/lib/sanity";
+import {
+  getAllNewsArticles,
+  getNewsArticleBySlug,
+  SanityNewsArticle,
+} from "@/lib/sanity";
 import { generateSEOMetadata } from "@/lib/seo";
 import { domainUrl } from "@/lib/constants";
 import Link from "next/link";
@@ -67,7 +71,11 @@ function ArticleCard({ article }: { article: SanityNewsArticle }) {
 
 export default async function NewsPage() {
   const articles = await getAllNewsArticles();
-  const [latest, ...rest] = articles;
+  const [first, ...rest] = articles;
+  // The list query leaves out article bodies, so load the latest one in full.
+  const latest = first
+    ? ((await getNewsArticleBySlug(first.slug.current)) ?? first)
+    : undefined;
 
   return (
     <div className="min-h-screen bg-bg-secondary">

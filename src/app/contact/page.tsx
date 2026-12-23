@@ -1,5 +1,6 @@
 import { Typography } from "@/components/ui/Typography";
 import { Phone, Mail, MapPin, Building2 } from "lucide-react";
+import { officeHours } from "@/lib/constants";
 
 export default function ContactPage() {
   return (
@@ -103,9 +104,25 @@ export default function ContactPage() {
 
           <div className="mt-8 p-4 bg-bg-secondary rounded-sm">
             <Typography variant="h6" noMargin className="mb-1">
-              Office Hours
+              City Office &amp; City Shop Hours
             </Typography>
-            <Typography variant="small" color="muted" noMargin>
+            {officeHours.map(({ label, display }) => (
+              <Typography
+                key={label}
+                variant="small"
+                color="muted"
+                className="block"
+                noMargin
+              >
+                {label}: {display}
+              </Typography>
+            ))}
+            <Typography
+              variant="small"
+              color="muted"
+              className="block mt-2"
+              noMargin
+            >
               Please call ahead to confirm availability or to schedule an
               appointment.
             </Typography>
