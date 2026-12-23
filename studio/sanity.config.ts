@@ -3,6 +3,7 @@ import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {presentationTool, defineLocations} from 'sanity/presentation'
 import {schemaTypes} from './schemaTypes'
+import {WideLayout} from './components/WideLayout'
 
 const SINGLETONS = ['navigation']
 
@@ -11,6 +12,7 @@ export default defineConfig({
   title: 'City of Argyle',
   projectId: 'dtn82a1i',
   dataset: 'production',
+  studio: {components: {layout: WideLayout}},
   plugins: [
     presentationTool({
       resolve: {
